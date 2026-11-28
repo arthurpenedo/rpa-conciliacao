@@ -165,3 +165,10 @@ def test_pausa_dobra_a_cada_tentativa(tmp_path, monkeypatch):
     monkeypatch.setattr(robo.time, "sleep", esperas.append)
     robo.rodar_uma_vez(ent, sai, tentativas=4, pausa=0.5)
     assert esperas == [0.5, 1.0, 2.0]  # não dorme depois da última tentativa
+
+
+def test_ler_csv_fora_de_utf8_vira_valueerror_e_nao_traceback(tmp_path):
+    arq = tmp_path / "banco.csv"
+    arq.write_bytes("id,data,descricao,valor\n1,2026-01-01,Café,10\n".encode("latin-1"))
+    with pytest.raises(ValueError):  # UnicodeDecodeError é ValueError: o robô registra e não repete
+        robo.ler_csv(arq, ("id", "data", "descricao", "valor"))
