@@ -50,7 +50,7 @@ def test_ofx_v2_e_latin1(tmp_path):
 def test_ofx_invalido_da_erro_claro(tmp_path, texto):
     f = tmp_path / "z.ofx"
     f.write_text(texto, encoding="utf-8")
-    with pytest.raises(ValueError, match="z.ofx"):
+    with pytest.raises(ValueError, match=r"z\.ofx"):
         ler_ofx(f)
 
 
@@ -58,7 +58,7 @@ def test_ofx_invalido_da_erro_claro(tmp_path, texto):
 def test_ofx_recusa_valor_nao_finito(tmp_path, valor):
     f = tmp_path / "w.ofx"
     f.write_text(f"<STMTTRN><FITID>1<DTPOSTED>20261001<TRNAMT>{valor}</STMTTRN>", encoding="utf-8")
-    with pytest.raises(ValueError, match="w.ofx"):
+    with pytest.raises(ValueError, match=r"w\.ofx"):
         ler_ofx(f)
 
 
