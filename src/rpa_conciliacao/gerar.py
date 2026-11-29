@@ -40,7 +40,7 @@ def gerar(n: int = 60, seed: int = 7) -> tuple[list[dict], list[dict], dict[str,
         extrato.append({"id": lid, "data": pago.isoformat(), "descricao": desc, "valor": valor})
         gabarito[lid] = pid if sorte < 0.85 else None
     # lançamentos que não são de pedido (tarifa, estorno)
-    for k in range(5):
+    for _ in range(5):
         lid = f"L{len(extrato) + 1:04d}"
         dia = base + timedelta(days=rng.randint(0, 25))
         extrato.append({"id": lid, "data": dia.isoformat(), "descricao": "TARIFA MENSAL CONTA", "valor": 12.5})
