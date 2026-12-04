@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -31,8 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--ciclos", type=int, help="com --vigiar: para depois de N conferências (padrão: até Ctrl+C)")
     sub.add_parser("medir", help="precisão e cobertura no lote sintético com gabarito")
     a = ap.parse_args(argv)
-    if a.cmd == "robo" and a.vigiar is not None and a.vigiar <= 0:
-        print("Erro: --vigiar precisa ser maior que 0 segundos.", file=sys.stderr)
+    if a.cmd == "robo" and a.vigiar is not None and not (0 < a.vigiar < math.inf):
+        print("Erro: --vigiar precisa ser um número maior que 0 segundos (nan e inf não valem).", file=sys.stderr)
         return 2
     if a.cmd == "robo" and a.ciclos is not None and (a.vigiar is None or a.ciclos < 1):
         print("Erro: --ciclos precisa ser 1 ou mais e só vale junto com --vigiar.", file=sys.stderr)
