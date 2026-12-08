@@ -13,6 +13,8 @@ LIMITE_NOME = 0.6
 
 
 def normalizar(texto: str) -> str:
+    if not isinstance(texto, str):  # célula vazia de CSV/OFX chega como None
+        return ""
     sem = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
     return re.sub(r"\s+", " ", sem.upper()).strip()
 
