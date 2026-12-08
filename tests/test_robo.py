@@ -43,6 +43,13 @@ def test_coluna_faltando_da_erro_claro(tmp_path):
         robo.ler_csv(f, ("id", "data", "valor"))
 
 
+def test_csv_com_bom_do_excel_nao_perde_a_primeira_coluna(tmp_path):
+    f = tmp_path / "a.csv"
+    f.write_text("id,data,valor\n1,2026-10-01,5\n", encoding="utf-8-sig")
+    linhas = robo.ler_csv(f, ("id", "data", "valor"))
+    assert linhas[0]["id"] == "1" and linhas[0]["valor"] == 5.0
+
+
 def test_valor_com_virgula(tmp_path):
     f = tmp_path / "a.csv"
     f.write_text('id,data,valor\n1,2026-10-01,"12,50"\n', encoding="utf-8")

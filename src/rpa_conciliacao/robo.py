@@ -19,7 +19,7 @@ CAMPOS = ("id", "data", "descricao", "valor")
 
 def ler_csv(caminho: Path, obrigatorias: tuple[str, ...]) -> list[dict]:
     """Lê CSV validando colunas e valores; erro claro em vez de resultado errado."""
-    with caminho.open(encoding="utf-8", newline="") as f:
+    with caminho.open(encoding="utf-8-sig", newline="") as f:  # Excel "CSV UTF-8" grava BOM: sem isso a coluna vira "﻿id"
         leitor = csv.DictReader(f)
         faltam = [c for c in obrigatorias if c not in (leitor.fieldnames or [])]
         if faltam:
