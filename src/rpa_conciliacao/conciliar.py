@@ -44,6 +44,10 @@ class Resultado:
 
 def conciliar(pedidos: list[dict], extrato: list[dict]) -> list[Resultado]:
     """Casa extrato com pedidos. Um pedido só é usado uma vez."""
+    for nome, itens in (("pedido", pedidos), ("lançamento", extrato)):
+        for i, item in enumerate(itens):
+            if "id" not in item:
+                raise ValueError(f"{nome} na posição {i} sem a chave 'id'")
     livres = {p["id"]: p for p in pedidos}
     resultados: list[Resultado] = []
     pendentes = []
