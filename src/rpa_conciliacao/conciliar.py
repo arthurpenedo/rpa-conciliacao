@@ -117,6 +117,9 @@ def resumo(resultados: list[Resultado], pedidos: list[dict]) -> dict:
 
 def precisao(resultados: list[Resultado], gabarito: dict[str, str | None]) -> dict:
     """Entre os conciliados, quantos acertaram; e quantos dos que tinham pedido foram conciliados."""
+    if not isinstance(gabarito, dict):
+        msg = f"gabarito precisa ser um dict, não {type(gabarito).__name__}"
+        raise TypeError(msg)
     conc = [r for r in resultados if r.status == "conciliado"]
     certos = sum(1 for r in conc if gabarito.get(r.lancamento["id"]) == r.pedido_id)
     com_pedido = [k for k, v in gabarito.items() if v]

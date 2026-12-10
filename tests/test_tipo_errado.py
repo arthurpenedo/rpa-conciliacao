@@ -1,6 +1,6 @@
 import pytest
 
-from rpa_conciliacao.conciliar import conciliar, resumo
+from rpa_conciliacao.conciliar import conciliar, precisao, resumo
 
 PEDIDO = {"id": "P0001", "cliente": "Ana Souza", "valor": 45.0, "data": "2026-10-02"}
 LANCAMENTO = {"id": "L1", "descricao": "PIX P0001", "valor": 45.0, "data": "2026-10-03"}
@@ -25,6 +25,14 @@ def test_resumo_com_pedido_sem_id_ou_lista_errada_da_erro_claro():
     with pytest.raises(TypeError, match="pedidos precisa ser uma lista de dicts"):
         resumo([], None)
     assert resumo(conciliar([PEDIDO], [LANCAMENTO]), [PEDIDO])["conciliado"] == 1
+
+
+def test_precisao_com_gabarito_que_nao_e_dict_levanta_typeerror_claro():
+    # antes: AttributeError "'NoneType' object has no attribute 'items'"
+    for ruim in (None, ["L1"]):
+        with pytest.raises(TypeError, match="gabarito precisa ser um dict"):
+            precisao([], ruim)
+    assert precisao(conciliar([PEDIDO], [LANCAMENTO]), {"L1": "P0001"})["precisao"] == 1.0
 
 
 def test_item_que_nao_e_dict_diz_a_posicao():
