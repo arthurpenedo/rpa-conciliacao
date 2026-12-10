@@ -56,6 +56,12 @@ def _validar(arg: str, nome: str, itens, chaves: tuple[str, ...] = ("id",)) -> N
         for chave in chaves:
             if chave not in item:
                 raise ValueError(f"{nome} na posição {i} sem a chave '{chave}'")
+        if "data" in chaves:
+            try:
+                date.fromisoformat(item["data"])
+            except (TypeError, ValueError) as erro:
+                msg = f"{nome} na posição {i} com 'data' inválida: {item['data']!r} (use AAAA-MM-DD)"
+                raise ValueError(msg) from erro
         valor = item.get("valor")
         if "valor" in chaves and (
             isinstance(valor, bool) or not isinstance(valor, (int, float)) or math.isnan(valor)
