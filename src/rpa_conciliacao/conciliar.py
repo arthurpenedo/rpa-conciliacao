@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from difflib import SequenceMatcher
@@ -66,6 +67,10 @@ def conciliar(pedidos: list[dict], extrato: list[dict]) -> list[Resultado]:
     """Casa extrato com pedidos. Um pedido só é usado uma vez."""
     _validar("pedidos", "pedido", pedidos, ("id", "cliente", "valor", "data"))
     _validar("extrato", "lançamento", extrato, ("id", "descricao", "valor", "data"))
+    contagem = Counter(p["id"] for p in pedidos)
+    repetidos = sorted(i for i, n in contagem.items() if n > 1)
+    if repetidos:  # o dicionário `livres` guardaria só o último e o outro pedido sumiria sem aviso
+        raise ValueError(f"pedidos com id repetido: {', '.join(map(str, repetidos))}")
     livres = {p["id"]: p for p in pedidos}
     resultados: list[Resultado] = []
     pendentes = []
