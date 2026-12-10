@@ -42,12 +42,23 @@ class Resultado:
     motivo: str
 
 
+def _validar(arg: str, nome: str, itens) -> None:
+    """Lista de dicts, cada um com `id`; erro claro em vez de TypeError/KeyError no meio do casamento."""
+    if not isinstance(itens, (list, tuple)):
+        msg = f"{arg} precisa ser uma lista de dicts, não {type(itens).__name__}"
+        raise TypeError(msg)
+    for i, item in enumerate(itens):
+        if not isinstance(item, dict):
+            msg = f"{nome} na posição {i} precisa ser um dict, não {type(item).__name__}"
+            raise TypeError(msg)
+        if "id" not in item:
+            raise ValueError(f"{nome} na posição {i} sem a chave 'id'")
+
+
 def conciliar(pedidos: list[dict], extrato: list[dict]) -> list[Resultado]:
     """Casa extrato com pedidos. Um pedido só é usado uma vez."""
-    for nome, itens in (("pedido", pedidos), ("lançamento", extrato)):
-        for i, item in enumerate(itens):
-            if "id" not in item:
-                raise ValueError(f"{nome} na posição {i} sem a chave 'id'")
+    _validar("pedidos", "pedido", pedidos)
+    _validar("extrato", "lançamento", extrato)
     livres = {p["id"]: p for p in pedidos}
     resultados: list[Resultado] = []
     pendentes = []
