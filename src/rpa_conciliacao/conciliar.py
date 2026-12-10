@@ -62,6 +62,13 @@ def _validar(arg: str, nome: str, itens, chaves: tuple[str, ...] = ("id",)) -> N
             except (TypeError, ValueError) as erro:
                 msg = f"{nome} na posição {i} com 'data' inválida: {item['data']!r} (use AAAA-MM-DD)"
                 raise ValueError(msg) from erro
+        tipo_id = type(itens[0]["id"])
+        if type(item["id"]) is not tipo_id:  # sorted() quebraria com TypeError no meio do casamento
+            msg = (
+                f"{nome} na posição {i} com id do tipo {type(item['id']).__name__}, "
+                f"mas os anteriores são {tipo_id.__name__}: use um tipo só"
+            )
+            raise ValueError(msg)
         valor = item.get("valor")
         if "valor" in chaves and (
             isinstance(valor, bool) or not isinstance(valor, (int, float)) or math.isnan(valor)
