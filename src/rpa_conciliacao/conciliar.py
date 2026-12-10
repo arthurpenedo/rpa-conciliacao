@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -54,6 +55,11 @@ def _validar(arg: str, nome: str, itens, chaves: tuple[str, ...] = ("id",)) -> N
         for chave in chaves:
             if chave not in item:
                 raise ValueError(f"{nome} na posição {i} sem a chave '{chave}'")
+        valor = item.get("valor")
+        if "valor" in chaves and (
+            isinstance(valor, bool) or not isinstance(valor, (int, float)) or math.isnan(valor)
+        ):
+            raise ValueError(f"{nome} na posição {i} com 'valor' inválido: {valor!r} (use um número)")
 
 
 def conciliar(pedidos: list[dict], extrato: list[dict]) -> list[Resultado]:
