@@ -105,6 +105,7 @@ def _sem_casamento(lan: dict, livres: dict[str, dict]) -> Resultado:
 
 
 def resumo(resultados: list[Resultado], pedidos: list[dict]) -> dict:
+    _validar("pedidos", "pedido", pedidos)
     cont = {"conciliado": 0, "revisar": 0, "sem_pedido": 0}
     for r in resultados:
         cont[r.status] += 1

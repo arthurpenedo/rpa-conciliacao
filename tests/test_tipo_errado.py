@@ -1,6 +1,6 @@
 import pytest
 
-from rpa_conciliacao.conciliar import conciliar
+from rpa_conciliacao.conciliar import conciliar, resumo
 
 PEDIDO = {"id": "P0001", "cliente": "Ana Souza", "valor": 45.0, "data": "2026-10-02"}
 LANCAMENTO = {"id": "L1", "descricao": "PIX P0001", "valor": 45.0, "data": "2026-10-03"}
@@ -16,6 +16,15 @@ def test_pedidos_que_nao_e_lista_levanta_typeerror_claro(pedidos):
 def test_extrato_que_nao_e_lista_levanta_typeerror_claro():
     with pytest.raises(TypeError, match="extrato precisa ser uma lista de dicts"):
         conciliar([PEDIDO], None)
+
+
+def test_resumo_com_pedido_sem_id_ou_lista_errada_da_erro_claro():
+    # antes: KeyError 'id' / "'NoneType' object is not iterable"
+    with pytest.raises(ValueError, match="pedido na posição 0 sem a chave 'id'"):
+        resumo([], [{"valor": 1.0}])
+    with pytest.raises(TypeError, match="pedidos precisa ser uma lista de dicts"):
+        resumo([], None)
+    assert resumo(conciliar([PEDIDO], [LANCAMENTO]), [PEDIDO])["conciliado"] == 1
 
 
 def test_item_que_nao_e_dict_diz_a_posicao():
