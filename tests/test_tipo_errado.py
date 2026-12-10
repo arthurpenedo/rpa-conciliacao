@@ -35,6 +35,21 @@ def test_precisao_com_gabarito_que_nao_e_dict_levanta_typeerror_claro():
     assert precisao(conciliar([PEDIDO], [LANCAMENTO]), {"L1": "P0001"})["precisao"] == 1.0
 
 
+@pytest.mark.parametrize("chave", ["descricao", "valor", "data"])
+def test_lancamento_sem_campo_obrigatorio_diz_qual(chave):
+    # antes: KeyError 'valor' solto no meio do casamento
+    lan = {k: v for k, v in LANCAMENTO.items() if k != chave}
+    with pytest.raises(ValueError, match=f"lançamento na posição 0 sem a chave '{chave}'"):
+        conciliar([PEDIDO], [lan])
+
+
+@pytest.mark.parametrize("chave", ["cliente", "valor", "data"])
+def test_pedido_sem_campo_obrigatorio_diz_qual(chave):
+    ped = {k: v for k, v in PEDIDO.items() if k != chave}
+    with pytest.raises(ValueError, match=f"pedido na posição 0 sem a chave '{chave}'"):
+        conciliar([ped], [LANCAMENTO])
+
+
 def test_item_que_nao_e_dict_diz_a_posicao():
     # antes: "argument of type 'int' is not iterable"
     with pytest.raises(TypeError, match="pedido na posição 1 precisa ser um dict, não int"):

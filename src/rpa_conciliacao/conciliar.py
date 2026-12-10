@@ -42,7 +42,7 @@ class Resultado:
     motivo: str
 
 
-def _validar(arg: str, nome: str, itens) -> None:
+def _validar(arg: str, nome: str, itens, chaves: tuple[str, ...] = ("id",)) -> None:
     """Lista de dicts, cada um com `id`; erro claro em vez de TypeError/KeyError no meio do casamento."""
     if not isinstance(itens, (list, tuple)):
         msg = f"{arg} precisa ser uma lista de dicts, não {type(itens).__name__}"
@@ -51,14 +51,15 @@ def _validar(arg: str, nome: str, itens) -> None:
         if not isinstance(item, dict):
             msg = f"{nome} na posição {i} precisa ser um dict, não {type(item).__name__}"
             raise TypeError(msg)
-        if "id" not in item:
-            raise ValueError(f"{nome} na posição {i} sem a chave 'id'")
+        for chave in chaves:
+            if chave not in item:
+                raise ValueError(f"{nome} na posição {i} sem a chave '{chave}'")
 
 
 def conciliar(pedidos: list[dict], extrato: list[dict]) -> list[Resultado]:
     """Casa extrato com pedidos. Um pedido só é usado uma vez."""
-    _validar("pedidos", "pedido", pedidos)
-    _validar("extrato", "lançamento", extrato)
+    _validar("pedidos", "pedido", pedidos, ("id", "cliente", "valor", "data"))
+    _validar("extrato", "lançamento", extrato, ("id", "descricao", "valor", "data"))
     livres = {p["id"]: p for p in pedidos}
     resultados: list[Resultado] = []
     pendentes = []
