@@ -35,7 +35,7 @@ Sem dependências além da biblioteca padrão. Dados 100% fictícios.
 | 200 pedidos, semente 2 | 100% (155) | 98,7% |
 
 Precisão = dos conciliados, quantos casaram com o pedido certo. Cobertura = dos lançamentos que tinham pedido,
-quantos o robô conciliou. 27 testes passando.
+quantos o robô conciliou. 99 testes passando.
 
 ## Limites honestos
 Os dados são sintéticos e feitos junto com as regras: em extrato real o texto das descrições varia mais.
