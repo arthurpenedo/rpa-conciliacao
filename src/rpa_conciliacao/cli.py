@@ -7,6 +7,7 @@ import math
 import sys
 from pathlib import Path
 
+from . import __version__
 from .conciliar import conciliar, precisao
 from .gerar import gerar
 from .ofx import escrever_ofx
@@ -20,6 +21,7 @@ def medir(n: int = 60, seed: int = 7) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rpa-conciliacao")
+    ap.add_argument("--version", action="version", version=f"rpa-conciliacao {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("demo", help="gera um lote fictício na pasta de entrada")
     d.add_argument("--entrada", default="entrada")
